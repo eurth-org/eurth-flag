@@ -537,9 +537,10 @@
     }
   }
 
+  /* Under the suite's pinned name line (@eurth/style sets --eu-sticky-top; 0 without it). */
   .toolbar {
     position: sticky;
-    top: 0;
+    top: var(--eu-sticky-top, 0px);
     z-index: 5;
     padding: var(--space-2) var(--space-4);
     background: var(--header);
@@ -645,7 +646,7 @@
     --stage-h: 24vh;
     order: -1;
     position: sticky;
-    top: calc(var(--nav-height) + var(--space-2));
+    top: calc(var(--eu-sticky-top, 0px) + var(--nav-height) + var(--space-2));
     z-index: 3;
     box-shadow: 0 0 0 var(--space-2) var(--surface);
   }
@@ -695,7 +696,7 @@
     .stage-panel {
       --stage-h: 46vh;
       order: 0;
-      top: calc(var(--nav-height) + var(--space-3));
+      top: calc(var(--eu-sticky-top, 0px) + var(--nav-height) + var(--space-3));
       box-shadow: 0 0 0 var(--space-3) var(--surface);
     }
   }
