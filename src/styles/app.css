@@ -119,7 +119,7 @@
 }
 
 html:has(.fw) {
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  scroll-padding-top: calc(var(--eu-sticky-top, 0px) + var(--nav-height) + 16px);
 }
 
 /* The tool fills the page from edge to edge between the suite's header and footer, as it does

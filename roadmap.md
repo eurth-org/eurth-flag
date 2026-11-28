@@ -25,6 +25,11 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Lighthouse on the new shell:** CI holds it at 100; watch the first runs on `main`.
 - **Component types in `npm run check`:** the suite's starter also runs `svelte-check`; Flagwright runs `astro check` only, and `svelte-check` finds two type errors in `AdvancedControls.svelte` to put right first.
 
+## 28 November 2026: under the pinned name line
+
+- From `@eurth/style` 1.12.0 the line with the flag, "Flagwright by Eurth" and the tagline stays at the top of the screen on every Eurth tool, with the scroll line under it. Flagwright's toolbar (Simple, Advanced, Random, Undo, Redo, Save) now stops under that line instead of at the very top, and the flag's preview under the toolbar, as before. On a phone, where the toolbar scrolls away, the preview stops under the name.
+- How: the toolbar, the preview and `scroll-padding-top` add `var(--eu-sticky-top, 0px)`, the height the suite's line covers. With an older `@eurth/style` that is 0, and everything is where it was.
+
 ## 16 November 2026: the shared shell (0.2.0)
 
 Flagwright moves onto `@eurth/style`, the shell every Eurth tool shares, and `@eurth/profile`, the file that carries a nation between them. The suite provides the header and the footer; **everything between them keeps Flagwright's own design, exactly as on flag.eurth.org.**
