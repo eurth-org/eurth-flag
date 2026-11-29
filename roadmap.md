@@ -25,6 +25,10 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Lighthouse on the new shell:** CI holds it at 100; watch the first runs on `main`.
 - **Component types in `npm run check`:** the suite's starter also runs `svelte-check`; Flagwright runs `astro check` only, and `svelte-check` finds two type errors in `AdvancedControls.svelte` to put right first.
 
+## 29 November 2026: the nightly update may open an issue
+
+- Since `@eurth/style` 1.13.0 the nightly update only deploys new `@eurth` packages to Flagwright if the accessibility checks and the smoke test pass with them. If they don't, the site keeps the packages it had and the run ends red. `nightly.yml` now grants `issues: write`, so that run can also open an issue here saying what failed and what would have changed. Nothing on the site changes.
+
 ## 28 November 2026: under the pinned name line
 
 - From `@eurth/style` 1.12.0 the line with the flag, "Flagwright by Eurth" and the tagline stays at the top of the screen on every Eurth tool, with the scroll line under it. Flagwright's toolbar (Simple, Advanced, Random, Undo, Redo, Save) now stops under that line instead of at the very top, and the flag's preview under the toolbar, as before. On a phone, where the toolbar scrolls away, the preview stops under the name.
