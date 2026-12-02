@@ -14,6 +14,18 @@ export const site = defineSite({
   description:
     'A free online flag maker for worldbuilders: design a flag in a few clicks or layer by layer, check it against the principles of good flag design, and download it as SVG or PNG. No account needed.',
   tagline: 'Flags made to fly',
+  // What the suite's About window says Flagwright does, in its own words (HANDBOOK.md, Shell).
+  about: [
+    'Divide a field, lay a cross or a canton over it, add a star or an emblem and pick the colours. Flagwright draws the flag, describes it in words and marks it out of ten against the principles of good flag design.',
+    "Start in Simple with four choices, or press Random and mend the result. Advanced opens the same flag as bands and layers to place by hand. The design check knows some thirty real flags and says so when you redraw one. Take yours away as a picture, as Markdown or in your nation's profile file.",
+  ],
+  // Every shortcut the maker listens for page-wide (src/ui/Maker.svelte), for About's list. All
+  // three are held with Ctrl or ⌘, so none of them waits for shortcutsOn().
+  keys: [
+    { keys: ['Mod', 'Z'], does: 'Undo' },
+    { keys: ['Mod', '⇧', 'Z'], does: 'Redo' },
+    { keys: ['Mod', 'Y'], does: 'Also redo' },
+  ],
   pages: [
     { href: '/', label: 'Maker' },
     { href: '/templates/', label: 'Templates' },
