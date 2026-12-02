@@ -30,6 +30,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 - From `@eurth/style` 1.15.0 every page of every Eurth tool has an About window, opened by the About pill in the blue bar, the "?" button on the name's line and the ? key. Until now Flagwright's said what the search description says. It now says what Flagwright does in two paragraphs of its own (`about` in `eurth.config.mjs`): what you set and what comes back, then how to begin and what you can take away.
 - **Its keyboard shortcuts are listed there** (`keys` in `eurth.config.mjs`): Ctrl or ⌘ Z to undo, with Shift to redo, and Ctrl or ⌘ Y to redo as well. They are the ones the maker always had; none is added, removed or moved. All three are held with Ctrl or ⌘, so About's switch for single-key shortcuts has nothing of Flagwright's to turn off. The arrow keys, Delete and Escape on a selected layer work only while the flag has focus, so they are that control's own keys and are not in the list.
 - Nothing between the header and the footer changes. On `@eurth/style` 1.15.1.
+- **Both ways to redo say "Redo".** Ctrl or ⌘ Y was listed as "Also redo", because About could not show two rows with the same words. `@eurth/style` 1.15.2 can, so the row now says what it does. On `@eurth/style` 1.15.2.
 
 ## 29 November 2026: the nightly update may open an issue
 
