@@ -24,7 +24,7 @@ export const site = defineSite({
   keys: [
     { keys: ['Mod', 'Z'], does: 'Undo' },
     { keys: ['Mod', '⇧', 'Z'], does: 'Redo' },
-    { keys: ['Mod', 'Y'], does: 'Also redo' },
+    { keys: ['Mod', 'Y'], does: 'Redo' },
   ],
   pages: [
     { href: '/', label: 'Maker' },
