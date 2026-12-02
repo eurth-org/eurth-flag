@@ -25,6 +25,12 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Lighthouse on the new shell:** CI holds it at 100; watch the first runs on `main`.
 - **Component types in `npm run check`:** the suite's starter also runs `svelte-check`; Flagwright runs `astro check` only, and `svelte-check` finds two type errors in `AdvancedControls.svelte` to put right first.
 
+## 2 December 2026: About, in Flagwright's own words
+
+- From `@eurth/style` 1.15.0 every page of every Eurth tool has an About window, opened by the About pill in the blue bar, the "?" button on the name's line and the ? key. Until now Flagwright's said what the search description says. It now says what Flagwright does in two paragraphs of its own (`about` in `eurth.config.mjs`): what you set and what comes back, then how to begin and what you can take away.
+- **Its keyboard shortcuts are listed there** (`keys` in `eurth.config.mjs`): Ctrl or ⌘ Z to undo, with Shift to redo, and Ctrl or ⌘ Y to redo as well. They are the ones the maker always had; none is added, removed or moved. All three are held with Ctrl or ⌘, so About's switch for single-key shortcuts has nothing of Flagwright's to turn off. The arrow keys, Delete and Escape on a selected layer work only while the flag has focus, so they are that control's own keys and are not in the list.
+- Nothing between the header and the footer changes. On `@eurth/style` 1.15.1.
+
 ## 29 November 2026: the nightly update may open an issue
 
 - Since `@eurth/style` 1.13.0 the nightly update only deploys new `@eurth` packages to Flagwright if the accessibility checks and the smoke test pass with them. If they don't, the site keeps the packages it had and the run ends red. `nightly.yml` now grants `issues: write`, so that run can also open an issue here saying what failed and what would have changed. Nothing on the site changes.
