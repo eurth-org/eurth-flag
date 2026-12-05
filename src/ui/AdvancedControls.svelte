@@ -276,6 +276,8 @@
                   max={param.max}
                   step={param.step ?? 1}
                   unit={param.unit ?? ''}
+                  typedMin={param.key === 'x' || param.key === 'y' ? -50 : param.min}
+                  typedMax={param.key === 'x' || param.key === 'y' ? 150 : param.max}
                   onchange={(v) => (o[param.key] = clampParam(param, v))}
                 />
               {/each}

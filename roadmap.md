@@ -25,6 +25,10 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Lighthouse on the new shell:** CI holds it at 100; watch the first runs on `main`.
 - **Component types in `npm run check`:** the suite's starter also runs `svelte-check`; Flagwright runs `astro check` only, and `svelte-check` finds two type errors in `AdvancedControls.svelte` to put right first.
 
+## 5 December 2026: number boxes keep to their sliders
+
+- **A typed number stays within its slider's limits** (Nosrama's test of Seal, 5 December 2026): more than 48 rays is 48, a stripe width under 0.5 is 0.5, and every number box with a slider does the same, on the slider's steps. Box, slider and flag always agree. The box says what happened in plain words ("Rays: 48 at most, so it's 48 now.", read out by screen readers) and does one full spin; nothing moves for reduced motion. An emblem's place keeps its wider limits when typed (−50 to 150), so it can still sit off the flag. `src/ui/range.ts`, tested in `tests/range.test.ts`.
+
 ## 2 December 2026: About, in Flagwright's own words
 
 - From `@eurth/style` 1.15.0 every page of every Eurth tool has an About window, opened by the About pill in the blue bar, the "?" button on the name's line and the ? key. Until now Flagwright's said what the search description says. It now says what Flagwright does in two paragraphs of its own (`about` in `eurth.config.mjs`): what you set and what comes back, then how to begin and what you can take away.
