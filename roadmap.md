@@ -28,6 +28,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 ## 5 December 2026: number boxes keep to their sliders
 
 - **A typed number stays within its slider's limits** (Nosrama's test of Seal, 5 December 2026): more than 48 rays is 48, a stripe width under 0.5 is 0.5, and every number box with a slider does the same, on the slider's steps. Box, slider and flag always agree. The box says what happened in plain words ("Rays: 48 at most, so it's 48 now.", read out by screen readers) and does one full spin; nothing moves for reduced motion. An emblem's place keeps its wider limits when typed (−50 to 150), so it can still sit off the flag. `src/ui/range.ts`, tested in `tests/range.test.ts`.
+- **As you type:** a number past the top is kept, said and spun at once, without waiting for Enter or leaving the box (Stijn saw no spin, as it only acted on `change`).
 
 ## 2 December 2026: About, in Flagwright's own words
 

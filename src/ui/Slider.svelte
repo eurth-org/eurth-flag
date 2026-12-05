@@ -38,6 +38,11 @@
 
   // A typed number is kept within the slider's limits, so the box, the slider and the flag
   // agree. Past a limit, the box says so, and does one full spin (nothing for reduced motion).
+  /** While typing: a number already past the top is kept at once, without waiting for Enter. */
+  function typing(box: HTMLInputElement) {
+    if (Number(box.value) > typedMax) typed(box);
+  }
+
   function typed(box: HTMLInputElement) {
     const n = Number(box.value);
     if (box.value === '' || !Number.isFinite(n)) {
@@ -61,7 +66,7 @@
   <span class="name">{label}</span>
   <input bind:this={range} class="range" type="range" {min} {max} {step} {value} style:--fill="{fill}%" oninput={(e) => set(e.currentTarget.value)} />
   <span class="number">
-    <input type="number" min={typedMin} max={typedMax} {step} {value} class:spinning aria-label="{label}{unit ? ` (${unit})` : ''}" onchange={(e) => typed(e.currentTarget)} onanimationend={() => (spinning = false)} />
+    <input type="number" min={typedMin} max={typedMax} {step} {value} class:spinning aria-label="{label}{unit ? ` (${unit})` : ''}" oninput={(e) => typing(e.currentTarget)} onchange={(e) => typed(e.currentTarget)} onanimationend={() => (spinning = false)} />
     <span class="unit" aria-hidden="true">{unit}</span>
   </span>
 </label>
