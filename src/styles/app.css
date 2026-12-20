@@ -581,9 +581,11 @@ body > .eu-nice {
 }
 
 /* Tooltips for buttons: data-tip holds the text (aria-label carries it for screen readers).
-   They appear under the button at once, aligned to its right edge so they stay on screen, stay
-   while pointed at, and go with Escape (WCAG 1.4.13). The suite has tooltips of its own on the
-   same attribute, so every property it sets is set back here. */
+   They appear under the button at once, aligned to its right edge, stay while pointed at, and
+   go with Escape (WCAG 1.4.13). The suite has tooltips of its own on the same attribute, so
+   every property it sets is set back here, but for the fit: as a tooltip shows, the shell turns
+   it to the side with room (data-tip-align) and says how wide that room is (--eu-tip-room), so
+   on a phone it stays on the screen and wraps where one line would not fit. */
 html :where(.fw) [data-tip]:is(:hover, :focus-visible) {
   z-index: auto;
 }
@@ -598,7 +600,7 @@ html :where(.fw) [data-tip]:is(:hover, :focus-visible) {
   z-index: 20;
   /* As wide as its text, whatever the button's own layout (a grid would squeeze it). */
   width: max-content;
-  max-width: 320px;
+  max-width: min(320px, var(--eu-tip-room, 100vw));
   padding: 3px 8px;
   border-radius: var(--radius-control);
   background: var(--ink);
@@ -608,7 +610,7 @@ html :where(.fw) [data-tip]:is(:hover, :focus-visible) {
   font-weight: 600;
   line-height: 1.4;
   text-align: inherit;
-  white-space: nowrap;
+  white-space: normal;
   pointer-events: auto;
   animation: none;
 }

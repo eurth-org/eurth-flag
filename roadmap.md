@@ -25,6 +25,10 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Lighthouse on the new shell:** CI holds it at 100; watch the first runs on `main`.
 - **Component types in `npm run check`:** the suite's starter also runs `svelte-check`; Flagwright runs `astro check` only, and `svelte-check` finds two type errors in `AdvancedControls.svelte` to put right first.
 
+## 20 December 2026: tooltips stay on the screen on a phone
+
+- **Flagwright's tooltips fit a phone's screen.** Flagwright draws its own tooltips, pinned to the button's right edge and up to 320px wide on one line, so on a phone some ran off the side of the screen. They now take the fit the shell works out as each one shows (`@eurth/style` 1.18.0): the side with room, no wider than that room, wrapping where one line would not fit. Colours, type and spacing are as they were (`src/styles/app.css`). The nightly update had held 1.18.0 back over this; it comes with this change.
+
 ## 5 December 2026: number boxes keep to their sliders
 
 - **A typed number stays within its slider's limits** (Nosrama's test of Seal, 5 December 2026): more than 48 rays is 48, a stripe width under 0.5 is 0.5, and every number box with a slider does the same, on the slider's steps. Box, slider and flag always agree. The box says what happened in plain words ("Rays: 48 at most, so it's 48 now.", read out by screen readers) and does one full spin; nothing moves for reduced motion. An emblem's place keeps its wider limits when typed (−50 to 150), so it can still sit off the flag. `src/ui/range.ts`, tested in `tests/range.test.ts`.
